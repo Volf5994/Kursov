@@ -1,0 +1,368 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Sadikov_HospitalDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityContainer Name="Sadikov_HospitalDBEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Analyses" EntityType="Sadikov_HospitalDBModel.Analyses" />
+    <EntitySet Name="AnalysisResults" EntityType="Sadikov_HospitalDBModel.AnalysisResults" />
+    <EntitySet Name="Beds" EntityType="Sadikov_HospitalDBModel.Beds" />
+    <EntitySet Name="Departments" EntityType="Sadikov_HospitalDBModel.Departments" />
+    <EntitySet Name="Diagnoses" EntityType="Sadikov_HospitalDBModel.Diagnoses" />
+    <EntitySet Name="Doctors" EntityType="Sadikov_HospitalDBModel.Doctors" />
+    <EntitySet Name="MedicalRecords" EntityType="Sadikov_HospitalDBModel.MedicalRecords" />
+    <EntitySet Name="Medications" EntityType="Sadikov_HospitalDBModel.Medications" />
+    <EntitySet Name="Patients" EntityType="Sadikov_HospitalDBModel.Patients" />
+    <EntitySet Name="ProcedureResults" EntityType="Sadikov_HospitalDBModel.ProcedureResults" />
+    <EntitySet Name="Procedures" EntityType="Sadikov_HospitalDBModel.Procedures" />
+    <EntitySet Name="TreatmentPlans" EntityType="Sadikov_HospitalDBModel.TreatmentPlans" />
+    <EntitySet Name="Wards" EntityType="Sadikov_HospitalDBModel.Wards" />
+    <AssociationSet Name="FK_AnalysisResults_Analyses" Association="Sadikov_HospitalDBModel.FK_AnalysisResults_Analyses">
+      <End Role="Analyses" EntitySet="Analyses" />
+      <End Role="AnalysisResults" EntitySet="AnalysisResults" />
+    </AssociationSet>
+    <AssociationSet Name="FK_AnalysisResults_MedicalRecords" Association="Sadikov_HospitalDBModel.FK_AnalysisResults_MedicalRecords">
+      <End Role="MedicalRecords" EntitySet="MedicalRecords" />
+      <End Role="AnalysisResults" EntitySet="AnalysisResults" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Beds_Wards" Association="Sadikov_HospitalDBModel.FK_Beds_Wards">
+      <End Role="Wards" EntitySet="Wards" />
+      <End Role="Beds" EntitySet="Beds" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Doctors_Departments" Association="Sadikov_HospitalDBModel.FK_Doctors_Departments">
+      <End Role="Departments" EntitySet="Departments" />
+      <End Role="Doctors" EntitySet="Doctors" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Patients_Departments" Association="Sadikov_HospitalDBModel.FK_Patients_Departments">
+      <End Role="Departments" EntitySet="Departments" />
+      <End Role="Patients" EntitySet="Patients" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Wards_Departments" Association="Sadikov_HospitalDBModel.FK_Wards_Departments">
+      <End Role="Departments" EntitySet="Departments" />
+      <End Role="Wards" EntitySet="Wards" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Diagnoses_MedicalRecords" Association="Sadikov_HospitalDBModel.FK_Diagnoses_MedicalRecords">
+      <End Role="Diagnoses" EntitySet="Diagnoses" />
+      <End Role="MedicalRecords" EntitySet="MedicalRecords" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MedicalRecords_Patients" Association="Sadikov_HospitalDBModel.FK_MedicalRecords_Patients">
+      <End Role="Patients" EntitySet="Patients" />
+      <End Role="MedicalRecords" EntitySet="MedicalRecords" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ProcedureResults_MedicalRecords" Association="Sadikov_HospitalDBModel.FK_ProcedureResults_MedicalRecords">
+      <End Role="MedicalRecords" EntitySet="MedicalRecords" />
+      <End Role="ProcedureResults" EntitySet="ProcedureResults" />
+    </AssociationSet>
+    <AssociationSet Name="FK_TreatmentPlans_MedicalRecords" Association="Sadikov_HospitalDBModel.FK_TreatmentPlans_MedicalRecords">
+      <End Role="MedicalRecords" EntitySet="MedicalRecords" />
+      <End Role="TreatmentPlans" EntitySet="TreatmentPlans" />
+    </AssociationSet>
+    <AssociationSet Name="FK_TreatmentPlans_Medications" Association="Sadikov_HospitalDBModel.FK_TreatmentPlans_Medications">
+      <End Role="Medications" EntitySet="Medications" />
+      <End Role="TreatmentPlans" EntitySet="TreatmentPlans" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ProcedureResults_Procedures" Association="Sadikov_HospitalDBModel.FK_ProcedureResults_Procedures">
+      <End Role="Procedures" EntitySet="Procedures" />
+      <End Role="ProcedureResults" EntitySet="ProcedureResults" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="Analyses">
+    <Key>
+      <PropertyRef Name="AnalysisCode" />
+    </Key>
+    <Property Name="AnalysisCode" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="AnalysisType" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="AnalysisResults" Relationship="Sadikov_HospitalDBModel.FK_AnalysisResults_Analyses" FromRole="Analyses" ToRole="AnalysisResults" />
+  </EntityType>
+  <EntityType Name="AnalysisResults">
+    <Key>
+      <PropertyRef Name="ResultID" />
+    </Key>
+    <Property Name="ResultID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RecordNumber" Type="Int32" Nullable="false" />
+    <Property Name="AnalysisCode" Type="Int32" Nullable="false" />
+    <Property Name="CompletionDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="Status" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Analyses" Relationship="Sadikov_HospitalDBModel.FK_AnalysisResults_Analyses" FromRole="AnalysisResults" ToRole="Analyses" />
+    <NavigationProperty Name="MedicalRecords" Relationship="Sadikov_HospitalDBModel.FK_AnalysisResults_MedicalRecords" FromRole="AnalysisResults" ToRole="MedicalRecords" />
+  </EntityType>
+  <EntityType Name="Beds">
+    <Key>
+      <PropertyRef Name="BedID" />
+    </Key>
+    <Property Name="BedID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="WardNumber" Type="Int32" Nullable="false" />
+    <Property Name="Status" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="BedType" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+    <Property Name="Equipment" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="LastCleaningDate" Type="DateTime" Nullable="false" Precision="0" />
+    <NavigationProperty Name="Wards" Relationship="Sadikov_HospitalDBModel.FK_Beds_Wards" FromRole="Beds" ToRole="Wards" />
+  </EntityType>
+  <EntityType Name="Departments">
+    <Key>
+      <PropertyRef Name="DepartmentID" />
+    </Key>
+    <Property Name="DepartmentID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="DepartmentName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="TotalBeds" Type="Int32" Nullable="false" />
+    <Property Name="CurrentDoctors" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Doctors" Relationship="Sadikov_HospitalDBModel.FK_Doctors_Departments" FromRole="Departments" ToRole="Doctors" />
+    <NavigationProperty Name="Patients" Relationship="Sadikov_HospitalDBModel.FK_Patients_Departments" FromRole="Departments" ToRole="Patients" />
+    <NavigationProperty Name="Wards" Relationship="Sadikov_HospitalDBModel.FK_Wards_Departments" FromRole="Departments" ToRole="Wards" />
+  </EntityType>
+  <EntityType Name="Diagnoses">
+    <Key>
+      <PropertyRef Name="DiagnosisID" />
+    </Key>
+    <Property Name="DiagnosisID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="DiagnosisName" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="MedicalRecords" Relationship="Sadikov_HospitalDBModel.FK_Diagnoses_MedicalRecords" FromRole="Diagnoses" ToRole="MedicalRecords" />
+  </EntityType>
+  <EntityType Name="Doctors">
+    <Key>
+      <PropertyRef Name="EmployeeID" />
+    </Key>
+    <Property Name="EmployeeID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FullName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Specialization" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+    <Property Name="Qualification" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="PhoneNumber" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Salary" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+    <Property Name="Bonus" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+    <Property Name="DepartmentID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Departments" Relationship="Sadikov_HospitalDBModel.FK_Doctors_Departments" FromRole="Doctors" ToRole="Departments" />
+  </EntityType>
+  <EntityType Name="MedicalRecords">
+    <Key>
+      <PropertyRef Name="RecordNumber" />
+    </Key>
+    <Property Name="RecordNumber" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="PatientID" Type="Int32" Nullable="false" />
+    <Property Name="AdmissionDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="DischargeDate" Type="DateTime" Precision="0" />
+    <Property Name="DiagnosisID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="AnalysisResults" Relationship="Sadikov_HospitalDBModel.FK_AnalysisResults_MedicalRecords" FromRole="MedicalRecords" ToRole="AnalysisResults" />
+    <NavigationProperty Name="Diagnoses" Relationship="Sadikov_HospitalDBModel.FK_Diagnoses_MedicalRecords" FromRole="MedicalRecords" ToRole="Diagnoses" />
+    <NavigationProperty Name="Patients" Relationship="Sadikov_HospitalDBModel.FK_MedicalRecords_Patients" FromRole="MedicalRecords" ToRole="Patients" />
+    <NavigationProperty Name="ProcedureResults" Relationship="Sadikov_HospitalDBModel.FK_ProcedureResults_MedicalRecords" FromRole="MedicalRecords" ToRole="ProcedureResults" />
+    <NavigationProperty Name="TreatmentPlans" Relationship="Sadikov_HospitalDBModel.FK_TreatmentPlans_MedicalRecords" FromRole="MedicalRecords" ToRole="TreatmentPlans" />
+  </EntityType>
+  <EntityType Name="Medications">
+    <Key>
+      <PropertyRef Name="MedicationID" />
+    </Key>
+    <Property Name="MedicationID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MedicationName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="MedicationType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="TreatmentPlans" Relationship="Sadikov_HospitalDBModel.FK_TreatmentPlans_Medications" FromRole="Medications" ToRole="TreatmentPlans" />
+  </EntityType>
+  <EntityType Name="Patients">
+    <Key>
+      <PropertyRef Name="PatientID" />
+    </Key>
+    <Property Name="PatientID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FullName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="BirthDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="Gender" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
+    <Property Name="BloodType" Type="String" MaxLength="5" FixedLength="false" Unicode="true" />
+    <Property Name="Address" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="PhoneNumber" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="InsurancePolicy" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="DepartmentID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Departments" Relationship="Sadikov_HospitalDBModel.FK_Patients_Departments" FromRole="Patients" ToRole="Departments" />
+    <NavigationProperty Name="MedicalRecords" Relationship="Sadikov_HospitalDBModel.FK_MedicalRecords_Patients" FromRole="Patients" ToRole="MedicalRecords" />
+  </EntityType>
+  <EntityType Name="ProcedureResults">
+    <Key>
+      <PropertyRef Name="ResultID" />
+    </Key>
+    <Property Name="ResultID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RecordNumber" Type="Int32" Nullable="false" />
+    <Property Name="ProcedureCode" Type="Int32" Nullable="false" />
+    <Property Name="CompletionDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="Status" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="MedicalRecords" Relationship="Sadikov_HospitalDBModel.FK_ProcedureResults_MedicalRecords" FromRole="ProcedureResults" ToRole="MedicalRecords" />
+    <NavigationProperty Name="Procedures" Relationship="Sadikov_HospitalDBModel.FK_ProcedureResults_Procedures" FromRole="ProcedureResults" ToRole="Procedures" />
+  </EntityType>
+  <EntityType Name="Procedures">
+    <Key>
+      <PropertyRef Name="ProcedureCode" />
+    </Key>
+    <Property Name="ProcedureCode" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ProcedureName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Duration" Type="Int32" Nullable="false" />
+    <Property Name="Cost" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+    <NavigationProperty Name="ProcedureResults" Relationship="Sadikov_HospitalDBModel.FK_ProcedureResults_Procedures" FromRole="Procedures" ToRole="ProcedureResults" />
+  </EntityType>
+  <EntityType Name="TreatmentPlans">
+    <Key>
+      <PropertyRef Name="PlanID" />
+    </Key>
+    <Property Name="PlanID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RecordNumber" Type="Int32" Nullable="false" />
+    <Property Name="MedicationID" Type="Int32" Nullable="false" />
+    <Property Name="AdministrationMethod" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Dosage" Type="Decimal" Nullable="false" Precision="10" Scale="3" />
+    <NavigationProperty Name="MedicalRecords" Relationship="Sadikov_HospitalDBModel.FK_TreatmentPlans_MedicalRecords" FromRole="TreatmentPlans" ToRole="MedicalRecords" />
+    <NavigationProperty Name="Medications" Relationship="Sadikov_HospitalDBModel.FK_TreatmentPlans_Medications" FromRole="TreatmentPlans" ToRole="Medications" />
+  </EntityType>
+  <EntityType Name="Wards">
+    <Key>
+      <PropertyRef Name="WardNumber" />
+    </Key>
+    <Property Name="WardNumber" Type="Int32" Nullable="false" />
+    <Property Name="DepartmentID" Type="Int32" Nullable="false" />
+    <Property Name="WardType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="TotalBeds" Type="Int32" Nullable="false" />
+    <Property Name="OccupiedBeds" Type="Int32" Nullable="false" />
+    <Property Name="Floor" Type="Int32" Nullable="false" />
+    <Property Name="PhoneNumber" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Status" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Features" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Beds" Relationship="Sadikov_HospitalDBModel.FK_Beds_Wards" FromRole="Wards" ToRole="Beds" />
+    <NavigationProperty Name="Departments" Relationship="Sadikov_HospitalDBModel.FK_Wards_Departments" FromRole="Wards" ToRole="Departments" />
+  </EntityType>
+  <Association Name="FK_AnalysisResults_Analyses">
+    <End Type="Sadikov_HospitalDBModel.Analyses" Role="Analyses" Multiplicity="1" />
+    <End Type="Sadikov_HospitalDBModel.AnalysisResults" Role="AnalysisResults" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Analyses">
+        <PropertyRef Name="AnalysisCode" />
+      </Principal>
+      <Dependent Role="AnalysisResults">
+        <PropertyRef Name="AnalysisCode" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_AnalysisResults_MedicalRecords">
+    <End Type="Sadikov_HospitalDBModel.MedicalRecords" Role="MedicalRecords" Multiplicity="1" />
+    <End Type="Sadikov_HospitalDBModel.AnalysisResults" Role="AnalysisResults" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MedicalRecords">
+        <PropertyRef Name="RecordNumber" />
+      </Principal>
+      <Dependent Role="AnalysisResults">
+        <PropertyRef Name="RecordNumber" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Beds_Wards">
+    <End Type="Sadikov_HospitalDBModel.Wards" Role="Wards" Multiplicity="1" />
+    <End Type="Sadikov_HospitalDBModel.Beds" Role="Beds" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Wards">
+        <PropertyRef Name="WardNumber" />
+      </Principal>
+      <Dependent Role="Beds">
+        <PropertyRef Name="WardNumber" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Doctors_Departments">
+    <End Type="Sadikov_HospitalDBModel.Departments" Role="Departments" Multiplicity="1" />
+    <End Type="Sadikov_HospitalDBModel.Doctors" Role="Doctors" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Departments">
+        <PropertyRef Name="DepartmentID" />
+      </Principal>
+      <Dependent Role="Doctors">
+        <PropertyRef Name="DepartmentID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Patients_Departments">
+    <End Type="Sadikov_HospitalDBModel.Departments" Role="Departments" Multiplicity="1" />
+    <End Type="Sadikov_HospitalDBModel.Patients" Role="Patients" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Departments">
+        <PropertyRef Name="DepartmentID" />
+      </Principal>
+      <Dependent Role="Patients">
+        <PropertyRef Name="DepartmentID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Wards_Departments">
+    <End Type="Sadikov_HospitalDBModel.Departments" Role="Departments" Multiplicity="1" />
+    <End Type="Sadikov_HospitalDBModel.Wards" Role="Wards" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Departments">
+        <PropertyRef Name="DepartmentID" />
+      </Principal>
+      <Dependent Role="Wards">
+        <PropertyRef Name="DepartmentID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Diagnoses_MedicalRecords">
+    <End Type="Sadikov_HospitalDBModel.Diagnoses" Role="Diagnoses" Multiplicity="1" />
+    <End Type="Sadikov_HospitalDBModel.MedicalRecords" Role="MedicalRecords" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Diagnoses">
+        <PropertyRef Name="DiagnosisID" />
+      </Principal>
+      <Dependent Role="MedicalRecords">
+        <PropertyRef Name="DiagnosisID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MedicalRecords_Patients">
+    <End Type="Sadikov_HospitalDBModel.Patients" Role="Patients" Multiplicity="1" />
+    <End Type="Sadikov_HospitalDBModel.MedicalRecords" Role="MedicalRecords" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Patients">
+        <PropertyRef Name="PatientID" />
+      </Principal>
+      <Dependent Role="MedicalRecords">
+        <PropertyRef Name="PatientID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ProcedureResults_MedicalRecords">
+    <End Type="Sadikov_HospitalDBModel.MedicalRecords" Role="MedicalRecords" Multiplicity="1" />
+    <End Type="Sadikov_HospitalDBModel.ProcedureResults" Role="ProcedureResults" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MedicalRecords">
+        <PropertyRef Name="RecordNumber" />
+      </Principal>
+      <Dependent Role="ProcedureResults">
+        <PropertyRef Name="RecordNumber" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_TreatmentPlans_MedicalRecords">
+    <End Type="Sadikov_HospitalDBModel.MedicalRecords" Role="MedicalRecords" Multiplicity="1" />
+    <End Type="Sadikov_HospitalDBModel.TreatmentPlans" Role="TreatmentPlans" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MedicalRecords">
+        <PropertyRef Name="RecordNumber" />
+      </Principal>
+      <Dependent Role="TreatmentPlans">
+        <PropertyRef Name="RecordNumber" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_TreatmentPlans_Medications">
+    <End Type="Sadikov_HospitalDBModel.Medications" Role="Medications" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="Sadikov_HospitalDBModel.TreatmentPlans" Role="TreatmentPlans" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Medications">
+        <PropertyRef Name="MedicationID" />
+      </Principal>
+      <Dependent Role="TreatmentPlans">
+        <PropertyRef Name="MedicationID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ProcedureResults_Procedures">
+    <End Type="Sadikov_HospitalDBModel.Procedures" Role="Procedures" Multiplicity="1" />
+    <End Type="Sadikov_HospitalDBModel.ProcedureResults" Role="ProcedureResults" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Procedures">
+        <PropertyRef Name="ProcedureCode" />
+      </Principal>
+      <Dependent Role="ProcedureResults">
+        <PropertyRef Name="ProcedureCode" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>

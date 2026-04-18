@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="Хранилище Sadikov_HospitalDBModelContainer" CdmEntityContainer="Sadikov_HospitalDBEntities">
+    <EntitySetMapping Name="Analyses">
+      <EntityTypeMapping TypeName="Sadikov_HospitalDBModel.Analyses">
+        <MappingFragment StoreEntitySet="Analyses">
+          <ScalarProperty Name="AnalysisType" ColumnName="AnalysisType" />
+          <ScalarProperty Name="AnalysisCode" ColumnName="AnalysisCode" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AnalysisResults">
+      <EntityTypeMapping TypeName="Sadikov_HospitalDBModel.AnalysisResults">
+        <MappingFragment StoreEntitySet="AnalysisResults">
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="CompletionDate" ColumnName="CompletionDate" />
+          <ScalarProperty Name="AnalysisCode" ColumnName="AnalysisCode" />
+          <ScalarProperty Name="RecordNumber" ColumnName="RecordNumber" />
+          <ScalarProperty Name="ResultID" ColumnName="ResultID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Beds">
+      <EntityTypeMapping TypeName="Sadikov_HospitalDBModel.Beds">
+        <MappingFragment StoreEntitySet="Beds">
+          <ScalarProperty Name="LastCleaningDate" ColumnName="LastCleaningDate" />
+          <ScalarProperty Name="Equipment" ColumnName="Equipment" />
+          <ScalarProperty Name="BedType" ColumnName="BedType" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="WardNumber" ColumnName="WardNumber" />
+          <ScalarProperty Name="BedID" ColumnName="BedID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Departments">
+      <EntityTypeMapping TypeName="Sadikov_HospitalDBModel.Departments">
+        <MappingFragment StoreEntitySet="Departments">
+          <ScalarProperty Name="CurrentDoctors" ColumnName="CurrentDoctors" />
+          <ScalarProperty Name="TotalBeds" ColumnName="TotalBeds" />
+          <ScalarProperty Name="DepartmentName" ColumnName="DepartmentName" />
+          <ScalarProperty Name="DepartmentID" ColumnName="DepartmentID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Diagnoses">
+      <EntityTypeMapping TypeName="Sadikov_HospitalDBModel.Diagnoses">
+        <MappingFragment StoreEntitySet="Diagnoses">
+          <ScalarProperty Name="DiagnosisName" ColumnName="DiagnosisName" />
+          <ScalarProperty Name="DiagnosisID" ColumnName="DiagnosisID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Doctors">
+      <EntityTypeMapping TypeName="Sadikov_HospitalDBModel.Doctors">
+        <MappingFragment StoreEntitySet="Doctors">
+          <ScalarProperty Name="DepartmentID" ColumnName="DepartmentID" />
+          <ScalarProperty Name="Bonus" ColumnName="Bonus" />
+          <ScalarProperty Name="Salary" ColumnName="Salary" />
+          <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+          <ScalarProperty Name="Qualification" ColumnName="Qualification" />
+          <ScalarProperty Name="Specialization" ColumnName="Specialization" />
+          <ScalarProperty Name="FullName" ColumnName="FullName" />
+          <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MedicalRecords">
+      <EntityTypeMapping TypeName="Sadikov_HospitalDBModel.MedicalRecords">
+        <MappingFragment StoreEntitySet="MedicalRecords">
+          <ScalarProperty Name="DiagnosisID" ColumnName="DiagnosisID" />
+          <ScalarProperty Name="DischargeDate" ColumnName="DischargeDate" />
+          <ScalarProperty Name="AdmissionDate" ColumnName="AdmissionDate" />
+          <ScalarProperty Name="PatientID" ColumnName="PatientID" />
+          <ScalarProperty Name="RecordNumber" ColumnName="RecordNumber" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Medications">
+      <EntityTypeMapping TypeName="Sadikov_HospitalDBModel.Medications">
+        <MappingFragment StoreEntitySet="Medications">
+          <ScalarProperty Name="MedicationType" ColumnName="MedicationType" />
+          <ScalarProperty Name="MedicationName" ColumnName="MedicationName" />
+          <ScalarProperty Name="MedicationID" ColumnName="MedicationID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Patients">
+      <EntityTypeMapping TypeName="Sadikov_HospitalDBModel.Patients">
+        <MappingFragment StoreEntitySet="Patients">
+          <ScalarProperty Name="DepartmentID" ColumnName="DepartmentID" />
+          <ScalarProperty Name="InsurancePolicy" ColumnName="InsurancePolicy" />
+          <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="BloodType" ColumnName="BloodType" />
+          <ScalarProperty Name="Gender" ColumnName="Gender" />
+          <ScalarProperty Name="BirthDate" ColumnName="BirthDate" />
+          <ScalarProperty Name="FullName" ColumnName="FullName" />
+          <ScalarProperty Name="PatientID" ColumnName="PatientID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ProcedureResults">
+      <EntityTypeMapping TypeName="Sadikov_HospitalDBModel.ProcedureResults">
+        <MappingFragment StoreEntitySet="ProcedureResults">
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="CompletionDate" ColumnName="CompletionDate" />
+          <ScalarProperty Name="ProcedureCode" ColumnName="ProcedureCode" />
+          <ScalarProperty Name="RecordNumber" ColumnName="RecordNumber" />
+          <ScalarProperty Name="ResultID" ColumnName="ResultID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Procedures">
+      <EntityTypeMapping TypeName="Sadikov_HospitalDBModel.Procedures">
+        <MappingFragment StoreEntitySet="Procedures">
+          <ScalarProperty Name="Cost" ColumnName="Cost" />
+          <ScalarProperty Name="Duration" ColumnName="Duration" />
+          <ScalarProperty Name="ProcedureName" ColumnName="ProcedureName" />
+          <ScalarProperty Name="ProcedureCode" ColumnName="ProcedureCode" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TreatmentPlans">
+      <EntityTypeMapping TypeName="Sadikov_HospitalDBModel.TreatmentPlans">
+        <MappingFragment StoreEntitySet="TreatmentPlans">
+          <ScalarProperty Name="Dosage" ColumnName="Dosage" />
+          <ScalarProperty Name="AdministrationMethod" ColumnName="AdministrationMethod" />
+          <ScalarProperty Name="MedicationID" ColumnName="MedicationID" />
+          <ScalarProperty Name="RecordNumber" ColumnName="RecordNumber" />
+          <ScalarProperty Name="PlanID" ColumnName="PlanID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Wards">
+      <EntityTypeMapping TypeName="Sadikov_HospitalDBModel.Wards">
+        <MappingFragment StoreEntitySet="Wards">
+          <ScalarProperty Name="Features" ColumnName="Features" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+          <ScalarProperty Name="Floor" ColumnName="Floor" />
+          <ScalarProperty Name="OccupiedBeds" ColumnName="OccupiedBeds" />
+          <ScalarProperty Name="TotalBeds" ColumnName="TotalBeds" />
+          <ScalarProperty Name="WardType" ColumnName="WardType" />
+          <ScalarProperty Name="DepartmentID" ColumnName="DepartmentID" />
+          <ScalarProperty Name="WardNumber" ColumnName="WardNumber" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

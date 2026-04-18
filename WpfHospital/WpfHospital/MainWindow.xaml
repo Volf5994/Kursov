@@ -1,0 +1,33 @@
+﻿<Window x:Class="WpfHospital.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfHospital"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+	<Grid>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="200"/>
+			<ColumnDefinition Width="*"/>
+		</Grid.ColumnDefinitions>
+
+		<!-- Меню -->
+		<Menu Height="25" VerticalAlignment="Top" Background="White" Grid.ColumnSpan="2">
+			<MenuItem Header="Файл">
+				<MenuItem Header="Выход" Click="ExitMenu_Click"/>
+			</MenuItem>
+			<MenuItem Header="Обновить" Click="RefreshMenu_Click"/>
+			<MenuItem Header="Назад" Click="BackMenu_Click"/>
+		</Menu>
+
+		<!-- Панель навигации -->
+		<StackPanel Grid.Column="0" Margin="5,30,5,5">
+			<Button x:Name="BtnPatients" Content="Пациенты" Margin="0,5" Padding="10,8" Click="BtnPatients_Click"/>
+			<Button x:Name="BtnDoctors" Content="Врачи" Margin="0,5" Padding="10,8" Click="BtnDoctors_Click"/>
+		</StackPanel>
+
+		<!-- Фрейм для страниц -->
+		<Frame x:Name="MainFrame" Grid.Column="1" Margin="5,30,5,5" NavigationUIVisibility="Hidden" Source="/Pages/PatientsPage.xaml"/>
+	</Grid>
+</Window>

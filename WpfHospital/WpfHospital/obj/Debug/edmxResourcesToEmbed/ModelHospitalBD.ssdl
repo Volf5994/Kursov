@@ -1,0 +1,344 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Хранилище Sadikov_HospitalDBModel" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Analyses">
+    <Key>
+      <PropertyRef Name="AnalysisCode" />
+    </Key>
+    <Property Name="AnalysisCode" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="AnalysisType" Type="nvarchar" MaxLength="100" Nullable="false" />
+  </EntityType>
+  <EntityType Name="AnalysisResults">
+    <Key>
+      <PropertyRef Name="ResultID" />
+    </Key>
+    <Property Name="ResultID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RecordNumber" Type="int" Nullable="false" />
+    <Property Name="AnalysisCode" Type="int" Nullable="false" />
+    <Property Name="CompletionDate" Type="date" Nullable="false" />
+    <Property Name="Status" Type="nvarchar" MaxLength="20" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Beds">
+    <Key>
+      <PropertyRef Name="BedID" />
+    </Key>
+    <Property Name="BedID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="WardNumber" Type="int" Nullable="false" />
+    <Property Name="Status" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="BedType" Type="nvarchar" MaxLength="30" Nullable="false" />
+    <Property Name="Equipment" Type="nvarchar" MaxLength="200" />
+    <Property Name="LastCleaningDate" Type="date" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Departments">
+    <Key>
+      <PropertyRef Name="DepartmentID" />
+    </Key>
+    <Property Name="DepartmentID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="DepartmentName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="TotalBeds" Type="int" Nullable="false" />
+    <Property Name="CurrentDoctors" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Diagnoses">
+    <Key>
+      <PropertyRef Name="DiagnosisID" />
+    </Key>
+    <Property Name="DiagnosisID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="DiagnosisName" Type="nvarchar" MaxLength="200" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Doctors">
+    <Key>
+      <PropertyRef Name="EmployeeID" />
+    </Key>
+    <Property Name="EmployeeID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="FullName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Specialization" Type="nvarchar" MaxLength="80" Nullable="false" />
+    <Property Name="Qualification" Type="nvarchar" MaxLength="50" />
+    <Property Name="PhoneNumber" Type="nvarchar" MaxLength="20" />
+    <Property Name="Salary" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="Bonus" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="DepartmentID" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="MedicalRecords">
+    <Key>
+      <PropertyRef Name="RecordNumber" />
+    </Key>
+    <Property Name="RecordNumber" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PatientID" Type="int" Nullable="false" />
+    <Property Name="AdmissionDate" Type="date" Nullable="false" />
+    <Property Name="DischargeDate" Type="date" />
+    <Property Name="DiagnosisID" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Medications">
+    <Key>
+      <PropertyRef Name="MedicationID" />
+    </Key>
+    <Property Name="MedicationID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MedicationName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="MedicationType" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Patients">
+    <Key>
+      <PropertyRef Name="PatientID" />
+    </Key>
+    <Property Name="PatientID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="FullName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="BirthDate" Type="date" Nullable="false" />
+    <Property Name="Gender" Type="nvarchar" MaxLength="1" Nullable="false" />
+    <Property Name="BloodType" Type="nvarchar" MaxLength="5" />
+    <Property Name="Address" Type="nvarchar" MaxLength="200" />
+    <Property Name="PhoneNumber" Type="nvarchar" MaxLength="20" />
+    <Property Name="InsurancePolicy" Type="nvarchar" MaxLength="20" />
+    <Property Name="DepartmentID" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ProcedureResults">
+    <Key>
+      <PropertyRef Name="ResultID" />
+    </Key>
+    <Property Name="ResultID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RecordNumber" Type="int" Nullable="false" />
+    <Property Name="ProcedureCode" Type="int" Nullable="false" />
+    <Property Name="CompletionDate" Type="date" Nullable="false" />
+    <Property Name="Status" Type="nvarchar" MaxLength="20" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Procedures">
+    <Key>
+      <PropertyRef Name="ProcedureCode" />
+    </Key>
+    <Property Name="ProcedureCode" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ProcedureName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Duration" Type="int" Nullable="false" />
+    <Property Name="Cost" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+  </EntityType>
+  <EntityType Name="TreatmentPlans">
+    <Key>
+      <PropertyRef Name="PlanID" />
+    </Key>
+    <Property Name="PlanID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RecordNumber" Type="int" Nullable="false" />
+    <Property Name="MedicationID" Type="int" Nullable="false" />
+    <Property Name="AdministrationMethod" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Dosage" Type="decimal" Precision="10" Scale="3" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Wards">
+    <Key>
+      <PropertyRef Name="WardNumber" />
+    </Key>
+    <Property Name="WardNumber" Type="int" Nullable="false" />
+    <Property Name="DepartmentID" Type="int" Nullable="false" />
+    <Property Name="WardType" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="TotalBeds" Type="int" Nullable="false" />
+    <Property Name="OccupiedBeds" Type="int" Nullable="false" />
+    <Property Name="Floor" Type="int" Nullable="false" />
+    <Property Name="PhoneNumber" Type="nvarchar" MaxLength="20" />
+    <Property Name="Status" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="Features" Type="nvarchar" MaxLength="200" />
+  </EntityType>
+  <Association Name="FK_AnalysisResults_Analyses">
+    <End Role="Analyses" Type="Self.Analyses" Multiplicity="1" />
+    <End Role="AnalysisResults" Type="Self.AnalysisResults" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Analyses">
+        <PropertyRef Name="AnalysisCode" />
+      </Principal>
+      <Dependent Role="AnalysisResults">
+        <PropertyRef Name="AnalysisCode" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_AnalysisResults_MedicalRecords">
+    <End Role="MedicalRecords" Type="Self.MedicalRecords" Multiplicity="1" />
+    <End Role="AnalysisResults" Type="Self.AnalysisResults" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MedicalRecords">
+        <PropertyRef Name="RecordNumber" />
+      </Principal>
+      <Dependent Role="AnalysisResults">
+        <PropertyRef Name="RecordNumber" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Beds_Wards">
+    <End Role="Wards" Type="Self.Wards" Multiplicity="1" />
+    <End Role="Beds" Type="Self.Beds" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Wards">
+        <PropertyRef Name="WardNumber" />
+      </Principal>
+      <Dependent Role="Beds">
+        <PropertyRef Name="WardNumber" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Diagnoses_MedicalRecords">
+    <End Role="Diagnoses" Type="Self.Diagnoses" Multiplicity="1" />
+    <End Role="MedicalRecords" Type="Self.MedicalRecords" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Diagnoses">
+        <PropertyRef Name="DiagnosisID" />
+      </Principal>
+      <Dependent Role="MedicalRecords">
+        <PropertyRef Name="DiagnosisID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Doctors_Departments">
+    <End Role="Departments" Type="Self.Departments" Multiplicity="1" />
+    <End Role="Doctors" Type="Self.Doctors" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Departments">
+        <PropertyRef Name="DepartmentID" />
+      </Principal>
+      <Dependent Role="Doctors">
+        <PropertyRef Name="DepartmentID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MedicalRecords_Patients">
+    <End Role="Patients" Type="Self.Patients" Multiplicity="1" />
+    <End Role="MedicalRecords" Type="Self.MedicalRecords" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Patients">
+        <PropertyRef Name="PatientID" />
+      </Principal>
+      <Dependent Role="MedicalRecords">
+        <PropertyRef Name="PatientID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Patients_Departments">
+    <End Role="Departments" Type="Self.Departments" Multiplicity="1" />
+    <End Role="Patients" Type="Self.Patients" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Departments">
+        <PropertyRef Name="DepartmentID" />
+      </Principal>
+      <Dependent Role="Patients">
+        <PropertyRef Name="DepartmentID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ProcedureResults_MedicalRecords">
+    <End Role="MedicalRecords" Type="Self.MedicalRecords" Multiplicity="1" />
+    <End Role="ProcedureResults" Type="Self.ProcedureResults" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MedicalRecords">
+        <PropertyRef Name="RecordNumber" />
+      </Principal>
+      <Dependent Role="ProcedureResults">
+        <PropertyRef Name="RecordNumber" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ProcedureResults_Procedures">
+    <End Role="Procedures" Type="Self.Procedures" Multiplicity="1" />
+    <End Role="ProcedureResults" Type="Self.ProcedureResults" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Procedures">
+        <PropertyRef Name="ProcedureCode" />
+      </Principal>
+      <Dependent Role="ProcedureResults">
+        <PropertyRef Name="ProcedureCode" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_TreatmentPlans_MedicalRecords">
+    <End Role="MedicalRecords" Type="Self.MedicalRecords" Multiplicity="1" />
+    <End Role="TreatmentPlans" Type="Self.TreatmentPlans" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MedicalRecords">
+        <PropertyRef Name="RecordNumber" />
+      </Principal>
+      <Dependent Role="TreatmentPlans">
+        <PropertyRef Name="RecordNumber" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_TreatmentPlans_Medications">
+    <End Role="Medications" Type="Self.Medications" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="TreatmentPlans" Type="Self.TreatmentPlans" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Medications">
+        <PropertyRef Name="MedicationID" />
+      </Principal>
+      <Dependent Role="TreatmentPlans">
+        <PropertyRef Name="MedicationID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Wards_Departments">
+    <End Role="Departments" Type="Self.Departments" Multiplicity="1" />
+    <End Role="Wards" Type="Self.Wards" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Departments">
+        <PropertyRef Name="DepartmentID" />
+      </Principal>
+      <Dependent Role="Wards">
+        <PropertyRef Name="DepartmentID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Хранилище Sadikov_HospitalDBModelContainer">
+    <EntitySet Name="Analyses" EntityType="Self.Analyses" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AnalysisResults" EntityType="Self.AnalysisResults" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Beds" EntityType="Self.Beds" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Departments" EntityType="Self.Departments" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Diagnoses" EntityType="Self.Diagnoses" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Doctors" EntityType="Self.Doctors" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MedicalRecords" EntityType="Self.MedicalRecords" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Medications" EntityType="Self.Medications" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Patients" EntityType="Self.Patients" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ProcedureResults" EntityType="Self.ProcedureResults" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Procedures" EntityType="Self.Procedures" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TreatmentPlans" EntityType="Self.TreatmentPlans" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Wards" EntityType="Self.Wards" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_AnalysisResults_Analyses" Association="Self.FK_AnalysisResults_Analyses">
+      <End Role="Analyses" EntitySet="Analyses" />
+      <End Role="AnalysisResults" EntitySet="AnalysisResults" />
+    </AssociationSet>
+    <AssociationSet Name="FK_AnalysisResults_MedicalRecords" Association="Self.FK_AnalysisResults_MedicalRecords">
+      <End Role="MedicalRecords" EntitySet="MedicalRecords" />
+      <End Role="AnalysisResults" EntitySet="AnalysisResults" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Beds_Wards" Association="Self.FK_Beds_Wards">
+      <End Role="Wards" EntitySet="Wards" />
+      <End Role="Beds" EntitySet="Beds" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Diagnoses_MedicalRecords" Association="Self.FK_Diagnoses_MedicalRecords">
+      <End Role="Diagnoses" EntitySet="Diagnoses" />
+      <End Role="MedicalRecords" EntitySet="MedicalRecords" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Doctors_Departments" Association="Self.FK_Doctors_Departments">
+      <End Role="Departments" EntitySet="Departments" />
+      <End Role="Doctors" EntitySet="Doctors" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MedicalRecords_Patients" Association="Self.FK_MedicalRecords_Patients">
+      <End Role="Patients" EntitySet="Patients" />
+      <End Role="MedicalRecords" EntitySet="MedicalRecords" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Patients_Departments" Association="Self.FK_Patients_Departments">
+      <End Role="Departments" EntitySet="Departments" />
+      <End Role="Patients" EntitySet="Patients" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ProcedureResults_MedicalRecords" Association="Self.FK_ProcedureResults_MedicalRecords">
+      <End Role="MedicalRecords" EntitySet="MedicalRecords" />
+      <End Role="ProcedureResults" EntitySet="ProcedureResults" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ProcedureResults_Procedures" Association="Self.FK_ProcedureResults_Procedures">
+      <End Role="Procedures" EntitySet="Procedures" />
+      <End Role="ProcedureResults" EntitySet="ProcedureResults" />
+    </AssociationSet>
+    <AssociationSet Name="FK_TreatmentPlans_MedicalRecords" Association="Self.FK_TreatmentPlans_MedicalRecords">
+      <End Role="MedicalRecords" EntitySet="MedicalRecords" />
+      <End Role="TreatmentPlans" EntitySet="TreatmentPlans" />
+    </AssociationSet>
+    <AssociationSet Name="FK_TreatmentPlans_Medications" Association="Self.FK_TreatmentPlans_Medications">
+      <End Role="Medications" EntitySet="Medications" />
+      <End Role="TreatmentPlans" EntitySet="TreatmentPlans" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Wards_Departments" Association="Self.FK_Wards_Departments">
+      <End Role="Departments" EntitySet="Departments" />
+      <End Role="Wards" EntitySet="Wards" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
